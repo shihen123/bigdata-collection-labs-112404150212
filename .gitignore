@@ -1,7 +1,10 @@
 # 虚拟环境与缓存
 .venv/
+venv/
+env/
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
 .ipynb_checkpoints/
 
 # 运行产物：体积大，且 mobile_query.html 含完整手机号
@@ -10,3 +13,8 @@ lab01/logs/
 
 # 本地隐私配置
 lab01/.phone.local
+
+# 系统与编辑器临时文件
+*.log
+.DS_Store
+Thumbs.db

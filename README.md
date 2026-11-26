@@ -11,6 +11,7 @@
 | 实验 | 主题 | 入口 |
 | --- | --- | --- |
 | lab01 | 静态网页爬取（QQ 表情包下载 + 手机归属地查询） | [lab01/REPORT.md](lab01/REPORT.md) |
+| lab02 | 网页解析（requests + BeautifulSoup 抓取大学排名、百度新闻） | [lab02/REPORT.md](lab02/REPORT.md) |
 
 ## 目录说明
 
@@ -25,9 +26,22 @@ lab01/
 ├── images/                4 张报告截图
 ├── output/                运行产物：表情包图片、mobile_query.html（不入库）
 └── logs/                  运行日志（不入库）
+
+lab02/
+├── main.py                    一键运行入口，依次执行两个案例
+├── spider_utils.py            通用函数：get_html() / save_csv()
+├── case1_university_rank.py   案例1 中国大学排名爬取存储
+├── case2_baidu_news.py        案例2 百度新闻爬取
+├── requirements.txt           第三方依赖
+├── output/                    school.csv（820 条排名）、baidunews.csv（38 条新闻）
+├── README.md                  实验说明与关键代码
+├── REPORT.md                  实验报告
+└── 实验报告-2-洪英杰-112404150212.docx   实验报告（Word 版）
 ```
 
 ## 运行方式
+
+### lab01
 
 ```bash
 # 1. 安装依赖（使用仓库所在项目的虚拟环境）
@@ -44,3 +58,17 @@ python lab01/run_lab01.py --task all
 
 也可直接用 PyCharm / JupyterLab 打开 `lab01/lab1_html_api.ipynb`，选择内核 `Python (lab01)` 后
 `Restart Kernel and Run All`。
+
+### lab02
+
+```bash
+# 1. 安装依赖
+pip install -r lab02/requirements.txt
+
+# 2. 运行（也可分别运行 case1_university_rank.py / case2_baidu_news.py）
+python lab02/main.py
+```
+
+PyCharm 中打开 `lab02` 目录即可，解释器已配置为 C 盘 Python 3.10
+（`C:\Users\shihen\AppData\Local\Programs\Python\Python310\python.exe`）。
+运行后生成 `lab02/output/school.csv`（820 条高校排名）与 `lab02/output/baidunews.csv`（38 条新闻）。
