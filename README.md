@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | lab01 | 静态网页爬取（QQ 表情包下载 + 手机归属地查询） | [lab01/REPORT.md](lab01/REPORT.md) |
 | lab02 | 网页解析（requests + BeautifulSoup 抓取大学排名、百度新闻） | [lab02/REPORT.md](lab02/REPORT.md) |
+| lab04 | 动态网页爬取（Selenium + Edge：百度检索、软科排名翻页） | [lab04/REPORT.md](lab04/REPORT.md) |
 
 ## 目录说明
 
@@ -37,6 +38,20 @@ lab02/
 ├── README.md                  实验说明与关键代码
 ├── REPORT.md                  实验报告
 └── 实验报告-2-洪英杰-112404150212.docx   实验报告（Word 版）
+
+lab04/
+├── main.py                    一键运行两个案例
+├── driver_utils.py            create_driver()：Service 指定驱动、EdgeOptions 配置、反自动化检测
+├── storage.py                 save_csv()：统一写 CSV
+├── case1_baidu_search.py      案例1 百度检索自动化
+├── case2_shanghairanking.py   案例2 软科排名模拟鼠标翻页爬取
+├── make_shots.py              把代码/数据渲染成报告用截图
+├── output/                    baidu_results.csv（8 条）、shanghairanking.csv（589 条）
+├── images/                    报告证据截图（01~08）
+├── requirements.txt           selenium
+├── README.md
+├── REPORT.md
+└── 实验报告-4-洪英杰-112404150212.docx   实验报告（Word 版）
 ```
 
 ## 运行方式
@@ -72,3 +87,18 @@ python lab02/main.py
 PyCharm 中打开 `lab02` 目录即可，解释器已配置为 C 盘 Python 3.10
 （`C:\Users\shihen\AppData\Local\Programs\Python\Python310\python.exe`）。
 运行后生成 `lab02/output/school.csv`（820 条高校排名）与 `lab02/output/baidunews.csv`（38 条新闻）。
+
+### lab04
+
+```bash
+# 1. 安装依赖
+pip install -r lab04/requirements.txt
+
+# 2. 运行（也可分别运行 case1_baidu_search.py / case2_shanghairanking.py）
+python lab04/main.py
+```
+
+依赖条件：Edge 浏览器 158.0.4370.45 + 同版本 `msedgedriver.exe`（路径 `D:/msedgedriver64/`，
+可用环境变量 `MSEDGEDRIVER` 覆盖）。两个案例都会启动**有界面**的 Edge，可以观察自动化过程。
+运行后生成 `lab04/output/baidu_results.csv`（8 条检索结果）与 `lab04/output/shanghairanking.csv`
+（589 所高校，翻 20 页），截图写入 `lab04/images/`。
