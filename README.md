@@ -12,6 +12,7 @@
 | --- | --- | --- |
 | lab01 | 静态网页爬取（QQ 表情包下载 + 手机归属地查询） | [lab01/REPORT.md](lab01/REPORT.md) |
 | lab02 | 网页解析（requests + BeautifulSoup 抓取大学排名、百度新闻） | [lab02/REPORT.md](lab02/REPORT.md) |
+| lab03 | MySQL 数据存储1（PyMySQL 建库建表 + 豆瓣图书 40 本、安居客二手房 519 条入库） | [lab03/REPORT.md](lab03/REPORT.md) |
 | lab04 | 动态网页爬取（Selenium + Edge：百度检索、软科排名翻页） | [lab04/REPORT.md](lab04/REPORT.md) |
 | lab05 | Scrapy 框架实践（贝壳网房源 1805 条 + 古诗文网唐诗三百首 320 首） | [lab05/REPORT.md](lab05/REPORT.md) |
 
@@ -39,6 +40,21 @@ lab02/
 ├── README.md                  实验说明与关键代码
 ├── REPORT.md                  实验报告
 └── 实验报告-2-洪英杰-112404150212.docx   实验报告（Word 版）
+
+lab03/
+├── config.py                   数据库连接（环境变量可覆盖）、目标 URL、浏览器请求头、超时/重试
+├── db_utils.py                 PyMySQL 工具：连接、建库、清表、查询、控制台表格打印
+├── check_db.py                 数据库状态检查：MySQL 版本、数据库列表、spider 各表记录数
+├── demo_7_2_info.py            教材 7.2：创建 spider 库与 info 表，PyMySQL 新增 4 条数据并查询
+├── case1_douban_books.py       案例1：豆瓣图书《新书速递》爬取 -> bookinfo（40 条）
+├── case2_anjuke_houses.py      案例2：安居客重庆二手房翻页爬取 -> houseinfo（519 条）
+├── main.py                     一键运行入口：check / info / douban / anjuke
+├── requirements.txt            pymysql、requests、beautifulsoup4、lxml
+├── .idea/                      PyCharm 工程（C 盘 Python 3.10 解释器 + 4 个运行配置）
+├── images/                     报告证据截图（01~10）
+├── README.md
+├── REPORT.md
+└── 实验报告-3-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图）
 
 lab04/
 ├── main.py                    一键运行两个案例
@@ -106,6 +122,28 @@ python lab02/main.py
 PyCharm 中打开 `lab02` 目录即可，解释器已配置为 C 盘 Python 3.10
 （`C:\Users\shihen\AppData\Local\Programs\Python\Python310\python.exe`）。
 运行后生成 `lab02/output/school.csv`（820 条高校排名）与 `lab02/output/baidunews.csv`（38 条新闻）。
+
+### lab03
+
+```bash
+# 前置：本地 MySQL 服务已启动（MySQL80），root 密码可写入环境变量 LAB3_DB_PASSWORD（默认 123456）
+# 1. 安装依赖（C 盘 Python 3.10）
+python -m pip install -r lab03/requirements.txt
+
+# 2. 运行：状态检查 -> 7.2 info 表演示 -> 案例1 豆瓣图书 -> 案例2 安居客二手房
+cd lab03
+python main.py
+
+# 或分步执行
+python check_db.py                # 查看 MySQL/PyMySQL 连接与 spider 库表记录数
+python demo_7_2_info.py           # 教材 7.2：建库 spider、建表 info、PyMySQL 新增 4 条数据
+python case1_douban_books.py      # 案例1：豆瓣图书 40 本 -> spider.bookinfo
+python case2_anjuke_houses.py     # 案例2：安居客二手房 519 条 -> spider.houseinfo
+```
+
+PyCharm 中打开 `lab03` 目录即可，解释器为 C 盘 Python 3.10，运行配置提供 `main (all)`、
+`demo_7_2_info`、`case1_douban`、`case2_anjuke`。数据库 `spider` 中 `info` 4 条、`bookinfo` 40 条、
+`houseinfo` 519 条；截图与说明见 [lab03/README.md](lab03/README.md)、[lab03/REPORT.md](lab03/REPORT.md)。
 
 ### lab04
 

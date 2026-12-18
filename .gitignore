@@ -18,3 +18,6 @@ lab01/.phone.local
 *.log
 .DS_Store
 Thumbs.db
+
+# 工作区本地记录（不入库）
+.workbuddy/
