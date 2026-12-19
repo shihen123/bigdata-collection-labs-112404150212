@@ -15,6 +15,7 @@
 | lab03 | MySQL 数据存储1（PyMySQL 建库建表 + 豆瓣图书 40 本、安居客二手房 519 条入库） | [lab03/REPORT.md](lab03/REPORT.md) |
 | lab04 | 动态网页爬取（Selenium + Edge：百度检索、软科排名翻页） | [lab04/REPORT.md](lab04/REPORT.md) |
 | lab05 | Scrapy 框架实践（贝壳网房源 1805 条 + 古诗文网唐诗三百首 320 首） | [lab05/REPORT.md](lab05/REPORT.md) |
+| lab06 | 数据处理（pandas 读取清洗药品销售数据 6533 条、统计、派生单价/折扣、分组排序 88 种商品） | [lab06/REPORT.md](lab06/REPORT.md) |
 
 ## 目录说明
 
@@ -87,6 +88,25 @@ lab05/
 ├── README.md                   实验目标/步骤/数据要求/验收标准/站点验证记录
 ├── REPORT.md                   实验报告（Markdown 版）
 └── 实验报告-5-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图）
+
+lab06/
+├── config.py                  路径、列名与输出目录常量（DATA_PATH / OUTPUT_DIR）
+├── data_loader.py             load_raw_data() / load_clean_data() 读取与去空值公共函数
+├── req1_read_clean.py         要求1：read_csv + dropna + loc/iloc 打印第一笔记录
+├── req2_receipt_stats.py      要求2：实收金额 max/min/mean/sum/var
+├── req3_price_discount.py     要求3：apply()+lambda 新增“单价”“折扣”两列
+├── req4_group_sort.py         要求4：groupby()+sort_values() 商品总销量降序排名
+├── main.py                    一键运行入口：依次执行要求1~4
+├── make_shots.py              由真实输出 CSV 渲染排名表与文件清单数据预览图
+├── requirements.txt           pandas>=2.0.0、numpy>=1.24.0
+├── .idea/                     PyCharm 工程（C 盘 Python 3.10 解释器 + 5 个运行配置）
+├── data/药品销售数据.csv        原始数据（6536 条 × 7 列，含空值）
+├── output/                    清洗后数据.csv（6533 条）、实收金额统计.csv、
+│                              销售明细_含单价折扣.csv（6533×9）、商品总销量排名.csv（88 种）、run_*.txt
+├── images/                    报告证据截图（PyCharm 界面/代码/运行结果/数据预览，01~12）
+├── README.md                  实验目标/步骤/数据要求/验收标准/结果
+├── REPORT.md                  实验报告（Markdown 版）
+└── 实验报告-6-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图与表格）
 ```
 
 ## 运行方式
@@ -181,3 +201,26 @@ python -m scrapy crawl gushiwen   # -> output/tangshi.csv（320 首）
 PyCharm 中打开 `lab05` 目录即可，解释器已配置为 C 盘 Python 3.10；
 运行配置已提供 `main (shell + gushiwen)`、`crawl shell`、`crawl gushiwen`。
 截图与报告说明见 [lab05/README.md](lab05/README.md)、[lab05/REPORT.md](lab05/REPORT.md)。
+
+### lab06
+
+```bash
+# 使用 C 盘已有 Python 3.10.8：C:\Users\shihen\AppData\Local\Programs\Python\Python310\python.exe
+cd lab06
+python main.py                   # 一键运行要求1~4
+
+# 也可单独运行
+python req1_read_clean.py        # -> output/清洗后数据.csv（6533 条）
+python req2_receipt_stats.py     # -> output/实收金额统计.csv（5 项统计）
+python req3_price_discount.py    # -> output/销售明细_含单价折扣.csv（6533×9）
+python req4_group_sort.py        # -> output/商品总销量排名.csv（88 种商品）
+python make_shots.py             # 可选：重新渲染 Top15 排名表与输出清单数据预览图
+```
+
+PyCharm 中打开 `lab06` 目录即可，解释器已配置为 C 盘 Python 3.10.8；
+运行配置已提供 `main (全部要求)`、`req1 (要求1 读取与清洗)`、`req2 (要求2 实收金额统计)`、
+`req3 (要求3 单价与折扣)`、`req4 (要求4 分组排序)`。
+结果摘要：清洗后 6533 条；实收金额最大值 2650.00、最小值 0.03、均值 46.7579、和 305469.17、方差 6548.2924；
+新增“单价”“折扣”两列；88 种商品总销量 15663，前 3 名为苯磺酸氨氯地平片(安内真) 1773、
+开博通 1456、酒石酸美托洛尔片(倍他乐克) 1122。
+截图与报告说明见 [lab06/README.md](lab06/README.md)、[lab06/REPORT.md](lab06/REPORT.md)。
