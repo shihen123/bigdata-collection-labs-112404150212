@@ -1,0 +1,7 @@
+页面标题：百度一下，你就知道
+当前URL：https://www.baidu.com/
+页面源码长度：716549
+视口高度：600，页面滚动高度：768
+整页截图：08_baidu_full.png (1280x768)
+元素截图：09_baidu_search_btn.png
+命中按钮的定位方式：get_by_role('button', name='百度一下')

@@ -1,0 +1,21 @@
+==================================================================
+任务5  浏览器上下文隔离机制验证
+==================================================================
+ctx1 / page1 已写入 Cookie：user=zhangsan
+ctx1 / page1 document.cookie 含 user：True
+
+上下文 Cookie 检查：
+  ctx1 是否有 user：True  （值：zhangsan）
+  ctx2 是否有 user：False
+  ctx1 的 BIDUPSID：30FF63149158AEAA771C1C416F5D95CE
+  ctx2 的 BIDUPSID：DEEF56726517DD1391F5C1F64294D9C6
+  ctx1 Cookie 数量：10，ctx2 Cookie 数量：9
+  ctx1 / page1b document.cookie 含 user：True
+  ctx2 / page2  document.cookie 含 user：False
+Cookie 检查结果已保存：task5_cookies.csv
+
+隔离结论：
+  1) ctx1 中手动写入的 user Cookie 在 ctx1 内部可见（page1、page1b 均可读到）；
+  2) ctx2 中读不到 user Cookie，说明两个上下文之间 Cookie 互不可见；
+  3) ctx2 仍带有百度自行写入的 BIDUPSID 等匿名 Cookie，且与 ctx1 的值不同，
+     因此不能以“Cookie 列表是否为空”判断隔离，而应检查手动写入的 user。

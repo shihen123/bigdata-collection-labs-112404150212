@@ -1,0 +1,30 @@
+==================================================================
+任务1  Playwright 安装与浏览器内核检查
+==================================================================
+Python 解释器   : C:\Users\shihen\AppData\Local\Programs\Python\Python310\python.exe
+Python 版本     : 3.10.8
+playwright 版本 : 1.66.1
+内核目录        : D:\ms-playwright
+内核目录存在    : True
+
+内核目录内容：
+  - chromium-1260
+  - chromium_headless_shell-1260
+  - ffmpeg-1013
+  - winldd-1007
+
+playwright install --list 输出：
+  Playwright version: 1.66.1
+    Browsers:
+      D:\ms-playwright\chromium-1260
+      D:\ms-playwright\chromium_headless_shell-1260
+      D:\ms-playwright\ffmpeg-1013
+      D:\ms-playwright\winldd-1007
+    References:
+      C:\Users\shihen\AppData\Local\Programs\Python\Python310\lib\site-packages\playwright\driver\package
+
+Chromium 可执行文件：D:\ms-playwright\chromium-1260\chrome-win64\chrome.exe
+可执行文件存在      ：True
+Chromium 实际版本   ：161.0.8219.4
+
+[结论] Playwright 包与 Chromium 内核均已就绪，可执行文件可正常启动。

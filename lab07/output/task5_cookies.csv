@@ -1,0 +1,4 @@
+﻿上下文,页面,Cookie数量,是否含user,user值,BIDUPSID,document.cookie含user
+ctx1,page1（写入 user）,10,True,zhangsan,30FF63149158AEAA771C1C416F5D95CE,True
+ctx1,page1b（同上下文新页面）,10,True,zhangsan,30FF63149158AEAA771C1C416F5D95CE,True
+ctx2,page2（另一上下文）,9,False,,DEEF56726517DD1391F5C1F64294D9C6,False

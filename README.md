@@ -16,6 +16,7 @@
 | lab04 | 动态网页爬取（Selenium + Edge：百度检索、软科排名翻页） | [lab04/REPORT.md](lab04/REPORT.md) |
 | lab05 | Scrapy 框架实践（贝壳网房源 1805 条 + 古诗文网唐诗三百首 320 首） | [lab05/REPORT.md](lab05/REPORT.md) |
 | lab06 | 数据处理（pandas 读取清洗药品销售数据 6533 条、统计、派生单价/折扣、分组排序 88 种商品） | [lab06/REPORT.md](lab06/REPORT.md) |
+| lab07 | Playwright 基础操作（安装校验、页面访问、无头/有头对比、截图、上下文隔离、软科排名 2020—2026 采集） | [lab07/REPORT.md](lab07/REPORT.md) |
 
 ## 目录说明
 
@@ -107,6 +108,26 @@ lab06/
 ├── README.md                  实验目标/步骤/数据要求/验收标准/结果
 ├── REPORT.md                  实验报告（Markdown 版）
 └── 实验报告-6-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图与表格）
+
+lab07/
+├── config.py                  路径、URL、超时、内核目录与期望值集中配置
+├── browser_utils.py           launch_browser() / new_context() / capture_log() 公共函数
+├── task1_install_check.py     任务1：版本、内核目录、playwright install --list 与可执行文件校验
+├── task2_visit_page.py        任务2：有头模式启动 Chromium 访问百度，输出标题与 URL
+├── task3_headless_compare.py  任务3：无头/有头模式各运行一次并计时对比
+├── task4_screenshot_info.py   任务4：页面信息、整页截图、选择器探测与元素截图
+├── task5_context_isolation.py 任务5：两个 BrowserContext 的 Cookie 隔离验证
+├── task6_shanghairanking.py   任务6：软科 2020—2026 排名采集（等待 table + tbody 行）
+├── main.py                    一键运行入口：依次执行任务1~6
+├── make_shots.py              由真实源码/日志/CSV 渲染报告截图
+├── requirements.txt           playwright>=1.66.0、Pillow>=10.0.0
+├── .idea/                     PyCharm 工程（C 盘 Python 3.10 + 8 个运行配置）
+├── output/                    软科排名 CSV（2026 前10 / 2026 首页30 / 2020—2026 各年前10）、
+│                              task3_compare.csv、task5_cookies.csv、task4_page_info.txt、run_*.txt
+├── images/                    18 张截图（01~18：终端输出、代码、真实页面/元素截图、数据表）
+├── README.md                  实验目标/环境/步骤/验收结果/运行方式/截图清单
+├── REPORT.md                  实验报告（Markdown 版）
+└── 实验报告-7-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图与表格）
 ```
 
 ## 运行方式
@@ -224,3 +245,34 @@ PyCharm 中打开 `lab06` 目录即可，解释器已配置为 C 盘 Python 3.10
 新增“单价”“折扣”两列；88 种商品总销量 15663，前 3 名为苯磺酸氨氯地平片(安内真) 1773、
 开博通 1456、酒石酸美托洛尔片(倍他乐克) 1122。
 截图与报告说明见 [lab06/README.md](lab06/README.md)、[lab06/REPORT.md](lab06/REPORT.md)。
+
+### lab07
+
+```bash
+# 使用 C 盘已有 Python 3.10.8：C:\Users\shihen\AppData\Local\Programs\Python\Python310\python.exe
+python -m pip install -r lab07/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+
+# 首次运行需下载 Chromium 内核到 D:\ms-playwright（PowerShell 中设置以下两个环境变量）
+#   PLAYWRIGHT_BROWSERS_PATH   = D:\ms-playwright
+#   PLAYWRIGHT_DOWNLOAD_HOST   = https://npmmirror.com/mirrors/playwright
+python -m playwright install chromium
+
+cd lab07
+python main.py                   # 一键运行任务1~6（约 40 秒；任务2、3 会短暂弹出浏览器窗口）
+python make_shots.py             # 可选：由真实日志/CSV 重新生成报告截图
+
+# 也可单独运行
+python task1_install_check.py    # 版本与内核校验
+python task2_visit_page.py       # 有头模式访问百度 -> images/04_task2_baidu_page.png
+python task3_headless_compare.py # 无头/有头对比 -> output/task3_compare.csv
+python task4_screenshot_info.py  # 整页/元素截图 -> images/08_baidu_full.png、09_baidu_search_btn.png
+python task5_context_isolation.py  # 上下文隔离 -> output/task5_cookies.csv
+python task6_shanghairanking.py  # 软科 2020—2026 -> output/shanghairanking_*.csv
+```
+
+PyCharm 中打开 `lab07` 目录即可，解释器已配置为 C 盘 Python 3.10.8；运行配置已提供
+`main (全部任务)`、`task1`~`task6` 与 `make_shots`。
+结果摘要：playwright 1.66.1 / Chromium 161.0.8219.4；百度首页标题“百度一下，你就知道”；
+无头 1.18 s、有头 1.39 s；整页截图 1280×768、搜索按钮元素截图 108×44；ctx1 有 user=zhangsan、ctx2 无；
+软科 2026 主榜前 10 名与指导书表4 10/10 一致，2020—2026 共采集 70 条（各年前 10）。
+截图与报告说明见 [lab07/README.md](lab07/README.md)、[lab07/REPORT.md](lab07/REPORT.md)。
