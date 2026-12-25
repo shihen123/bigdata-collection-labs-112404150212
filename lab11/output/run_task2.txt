@@ -1,0 +1,24 @@
+==================================================================
+任务2  playwright-stealth 配置与隐身前后对比
+==================================================================
+阶段1：未隐身基线（headless=False）
+
+--- 未隐身基线 ---
+navigator.webdriver：True；hasOwnProperty('webdriver')：False
+languages：['zh-CN']；User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+主检测表：通过 10 / 失败 1 / 警告 0
+  失败项：WebDriver (New) -> present (failed)
+指纹扫描：通过 20 / 失败 0 / 警告 0
+
+阶段2：Stealth(navigator_languages_override=('zh-CN','zh')) 隐身
+
+--- Stealth 隐身 ---
+navigator.webdriver：False；hasOwnProperty('webdriver')：False
+languages：['zh-CN', 'zh']；User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+主检测表：通过 11 / 失败 0 / 警告 0
+指纹扫描：通过 20 / 失败 0 / 警告 0
+
+隐身前后对比汇总：
+  webdriver：True -> False
+  主检测失败：1 -> 0；指纹扫描失败：0 -> 0
+  基线判定：未通过；Stealth 判定：通过

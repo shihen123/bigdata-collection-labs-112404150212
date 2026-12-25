@@ -1,0 +1,25 @@
+==================================================================
+任务3  浏览器指纹与请求头伪装（UA / 视口 / 屏幕 / 语言 / 请求头 / 原型覆盖）
+==================================================================
+navigator.webdriver：False
+hasOwnProperty('webdriver')：False（False 表示只在原型层覆盖）
+navigator.userAgent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+navigator.language / languages：zh-CN / ['zh-CN']
+navigator.platform：Win32；plugins：5
+视口 innerWidth×innerHeight：1920x1080；screen：1920x1080
+请求头 Accept-Language：zh-CN
+请求头 Referer：https://www.baidu.com/
+主检测表：通过 11 / 失败 0
+指纹扫描：通过 20 / 失败 0 / 警告 0
+
+一致性检查：
+  [通过] navigator.webdriver：期望 False，实际 False
+  [通过] 实例自有属性 hasOwnProperty('webdriver')：期望 False，实际 False
+  [通过] User-Agent：期望 Chrome/161.0.0.0，实际 Chrome/161.0.0.0（与配置一致）
+  [通过] navigator.language：期望 zh-CN，实际 zh-CN
+  [通过] navigator.languages 含 zh-CN：期望 含 zh-CN，实际 zh-CN
+  [通过] screen 分辨率：期望 1920x1080，实际 1920x1080
+  [通过] viewport 视口：期望 1920x1080，实际 1920x1080
+  [通过] 请求头 Accept-Language：期望 含 zh-CN，实际 zh-CN
+  [通过] 请求头 Referer：期望 https://www.baidu.com/，实际 https://www.baidu.com/
+  [通过] 主检测表 WebDriver 项：期望 missing (passed)，实际 missing (passed)

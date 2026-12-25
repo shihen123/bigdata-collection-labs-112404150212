@@ -17,6 +17,9 @@
 | lab05 | Scrapy 框架实践（贝壳网房源 1805 条 + 古诗文网唐诗三百首 320 首） | [lab05/REPORT.md](lab05/REPORT.md) |
 | lab06 | 数据处理（pandas 读取清洗药品销售数据 6533 条、统计、派生单价/折扣、分组排序 88 种商品） | [lab06/REPORT.md](lab06/REPORT.md) |
 | lab07 | Playwright 基础操作（安装校验、页面访问、无头/有头对比、截图、上下文隔离、软科排名 2020—2026 采集） | [lab07/REPORT.md](lab07/REPORT.md) |
+| lab08 | Playwright 综合实践二（元素定位、内容提取、页面交互、动态页面滚动加载与翻页采集） | [lab08/REPORT.md](lab08/REPORT.md) |
+| lab11 | Playwright 综合实践三（反爬检测基线、playwright-stealth 隐身、指纹与请求头伪装、随机延时与人类行为） | [lab11/REPORT.md](lab11/REPORT.md) |
+| lab12 | Playwright 综合实践四（分页翻页、无限滚动、登录态 Cookie 保存复用、带登录态采集新书列表 547 条） | [lab12/REPORT.md](lab12/REPORT.md) |
 
 ## 目录说明
 
@@ -128,6 +131,46 @@ lab07/
 ├── README.md                  实验目标/环境/步骤/验收结果/运行方式/截图清单
 ├── REPORT.md                  实验报告（Markdown 版）
 └── 实验报告-7-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图与表格）
+
+lab08/
+├── config.py / browser_utils.py   全局配置、日志落盘、CSV 保存
+├── form_demo.html                 任务三本地表单页（输入/下拉/复选/提交）
+├── task1_locators.py              任务1：四种 Locator 定位与 count() 验证
+├── task2_extract.py               任务2：文本 / 属性 / 批量内容提取
+├── task3_form_interact.py         任务3：输入 / 下拉 / 勾选 / 悬停 / 提交
+├── task4_dynamic_scrape.py        任务4：图片滚动加载 + 电影站翻页增量爬取
+├── main.py / make_shots.py / requirements.txt
+├── output/                        movies.csv（100 条）、task1~task4 结果 CSV、run_*.txt
+├── images/                        17 张截图（01~17）
+├── README.md / REPORT.md
+└── 实验报告-8-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图）
+
+lab11/
+├── config.py                      检测站地址、用户代理/视口/屏幕/语言/时区/请求头
+├── browser_utils.py               检测表解析 parse_bot_tables()、bot_info()、bot_session()、save_csv()
+├── task1_baseline.py              任务1：未隐身基线（webdriver=True，主表 10/11）
+├── task2_stealth.py               任务2：playwright-stealth 2.x 隐身前后对比（11/0）
+├── task3_fingerprint.py           任务3：手动指纹 + 请求头 + 原型层 webdriver 覆盖（10/10 检查）
+├── task4_human_behavior.py        任务4：随机延时/人类行为 + 综合隐身 + 名言提取
+├── main.py / make_shots.py / requirements.txt
+├── output/                        task1~task4 检测 CSV、task4_quotes.csv、run_*.txt
+├── images/                        17 张截图（01~17）
+├── README.md / REPORT.md
+└── 实验报告-11-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图）
+
+lab12/
+├── config.py                      站点、超时、演示账号（环境变量可覆盖）、STATE_FILE 路径
+├── browser_utils.py               日志落盘、浏览器/上下文、save_csv()
+├── task1_pagination_quotes.py     任务1：点击 Next 与 /page/N/ 两种翻页
+├── task2_infinite_scroll.py       任务2：滚动加载 + 高度判据 + 去重
+├── task3_login_cookie.py          任务3：登录保存、复用验证、无 Cookie 对照
+├── task4_books_crawler.py         任务4：Stealth + 登录态 + 分页采集新书列表（55 页 547 条）
+├── main.py / make_shots.py / requirements.txt
+├── output/                        books.csv（547×13）、quotes_*.csv、task1~task4 CSV、run_*.txt
+│                                  login_state.json 为敏感登录态，已 .gitignore 不入库
+├── images/                        16 张截图（01~16）
+├── README.md / REPORT.md
+└── 实验报告-12-洪英杰-112404150212.docx   实验报告（Word 版，已插入截图）
 ```
 
 ## 运行方式
@@ -276,3 +319,49 @@ PyCharm 中打开 `lab07` 目录即可，解释器已配置为 C 盘 Python 3.10
 无头 1.18 s、有头 1.39 s；整页截图 1280×768、搜索按钮元素截图 108×44；ctx1 有 user=zhangsan、ctx2 无；
 软科 2026 主榜前 10 名与指导书表4 10/10 一致，2020—2026 共采集 70 条（各年前 10）。
 截图与报告说明见 [lab07/README.md](lab07/README.md)、[lab07/REPORT.md](lab07/REPORT.md)。
+
+### lab08
+
+```bash
+# 使用 C 盘已有 Python 3.10.8：C:\Users\shihen\AppData\Local\Programs\Python\Python310\python.exe
+python -m pip install -r lab08/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+cd lab08
+python main.py                   # 一键运行任务1~4（任务3 使用本地 form_demo.html）
+python make_shots.py             # 可选：由真实日志/CSV 重新生成报告截图
+```
+
+结果摘要：四种定位命中 1/1/1/71（CSS/XPath/语义化/批量）；按钮文本「百度一下」、导航 21 条、链接 69 条；
+本地表单提交成功（用户名 zhangsan、城市上海 value=shanghai、协议勾选）；百度图片滚动有效大图 45→90→124→172 张；
+电影列表站 10 页 100 条（0 重复、9 列）保存 `movies.csv`。
+截图与报告说明见 [lab08/README.md](lab08/README.md)、[lab08/REPORT.md](lab08/REPORT.md)。
+
+### lab11
+
+```bash
+# 使用 C 盘已有 Python 3.10.8
+python -m pip install -r lab11/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+cd lab11
+python main.py                   # 一键运行任务1~4（约 1~2 分钟；部分任务为有头模式）
+python make_shots.py             # 可选：由真实日志/CSV 重新生成报告截图
+```
+
+结果摘要：未隐身基线 `navigator.webdriver=True`，主检测表 10/11（WebDriver (New) 失败）；Stealth 隐身（playwright-stealth 2.0.3）后 11/0、指纹扫描 20/0；
+手动指纹 10 项一致性检查全通过（`webdriver=False` 且 `hasOwnProperty=False`、UA Chrome/161、1920×1080、zh-CN、Asia/Shanghai）；
+综合隐身（`webgl_vendor=False`、`chrome_runtime=True` + 行为模拟）主表 11/0、扫描 20/0，提取名言 10 条，`human_type` 输入「大数据采集」。
+截图与报告说明见 [lab11/README.md](lab11/README.md)、[lab11/REPORT.md](lab11/REPORT.md)。
+
+### lab12
+
+```bash
+# 使用 C 盘已有 Python 3.10.8
+python -m pip install -r lab12/requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
+# 教学平台演示账号可通过环境变量 LAB12_USER / LAB12_PASS 覆盖
+cd lab12
+python main.py                   # 一键运行任务1~4（任务3 为有头登录，任务4 复用登录态）
+python make_shots.py             # 可选：由真实日志/CSV 重新生成报告截图
+```
+
+结果摘要：两种翻页方式各 10 页 100 条且集合一致；无限滚动 11 轮（最终高度 15911px）去重后 100 条；
+登录态保存/复用/无 Cookie 对照三阶段验证通过；带登录态动态读取 55 页，采集新书 547 条 × 13 列保存 `books.csv`（去重后 547 条，评分缺失 282、出版年月缺失 227、价格缺失 46）。
+`output/login_state.json` 为敏感登录态，已写入 `.gitignore` 不入库。
+截图与报告说明见 [lab12/README.md](lab12/README.md)、[lab12/REPORT.md](lab12/REPORT.md)。

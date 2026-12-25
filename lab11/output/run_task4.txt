@@ -1,0 +1,32 @@
+==================================================================
+任务4  随机延时与人类行为模拟 + 综合隐身实践
+==================================================================
+【4.1 综合隐身配置访问 bot.sannysoft.com】
+  [延时] 检测页加载后 1.90s
+  [鼠标] 移动到 (345, 228)，分 16 步
+  [滚动] 向下滚动 215px
+  [滚动] 向下滚动 263px
+navigator.webdriver：False；hasOwnProperty('webdriver')：False
+languages：['zh-CN', 'zh']；视口：1920x1080；屏幕：1920x1080
+User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+主检测表：通过 11 / 失败 0 / 警告 0
+指纹扫描：通过 20 / 失败 0 / 警告 0
+
+【4.2 综合配置下访问 quotes.toscrape.com 并提取数据】
+  [延时] 名言页加载后 1.63s
+  [鼠标] 移动到 (362, 136)，分 27 步
+  [滚动] 向下滚动 270px
+  [滚动] 向下滚动 532px
+提取名言 10 条：
+  1. Albert Einstein —— “The world as we have created it is a proc…
+  2. J.K. Rowling —— “It is our choices, Harry, that show what …
+  3. Albert Einstein —— “There are only two ways to live your life…
+
+【4.3 人类行为模拟：human_type 逐字符输入】
+  [延时] 百度首页加载后 1.36s
+  [鼠标] 移动到 (629, 100)，分 15 步
+  [输入] 逐字符输入「大数据采集」，字符间隔约 148ms
+输入框当前值：大数据采集
+
+综合隐身判定：通过；主检测表失败 0 项，指纹扫描失败 0 项
+共提取名言数据 10 条，human_type 输入结果：大数据采集；综合流程耗时 17.7s

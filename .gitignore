@@ -13,6 +13,7 @@ lab01/logs/
 
 # 本地隐私配置
 lab01/.phone.local
+lab12/output/login_state.json
 
 # 系统与编辑器临时文件
 *.log
@@ -26,3 +27,6 @@ Thumbs.db
 C01*.pdf
 Playwright实践教学实验参考书*.pdf
 大数据采集与处理实验报告-7-姓名-学号.doc
+大数据采集与处理实验报告-8-姓名-学号.doc
+大数据采集与处理实验报告-11-姓名-学号（附加）.doc
+大数据采集与处理实验报告-12-姓名-学号（附加）.doc

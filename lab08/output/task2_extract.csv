@@ -1,0 +1,7 @@
+﻿提取项,使用的方法,提取结果,说明
+按钮文本,get_by_role(...).inner_text(),百度一下,取渲染后的可见文本，空白会被规整
+输入框文本,inner_text() / text_content(),'' / '',输入框无文本节点，二者均为空，值应使用 input_value()
+输入框属性,get_attribute('placeholder'),普京：希望与乌克兰永久和平,属性不存在时返回 None，使用前应判空
+输入框属性,get_attribute('name'),wd,取 name 属性值
+导航文本,locator('#s-top-left a').all_text_contents(),共 21 条：新闻、hao123、地图、贴吧、视频、图片 …,按文档顺序批量返回文本
+链接地址,locator('a[href]').evaluate_all('els => els.map(e => e.href)'),"共 69 条，前 3 个：['http://news.baidu.com/', 'https://www.hao123.com/?src=from_pc', 'http://map.baidu.com/']",适合一次取多个属性并自定义返回结构

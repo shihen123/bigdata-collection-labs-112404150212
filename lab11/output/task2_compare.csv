@@ -1,0 +1,3 @@
+﻿阶段,navigator.webdriver,hasOwnProperty,languages,User-Agent,主检测通过,主检测失败,指纹扫描通过,指纹扫描失败,指纹扫描警告,判定
+未隐身基线,True,False,zh-CN,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",10,1,20,0,0,未通过
+Stealth 隐身,False,False,zh-CN/zh,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",11,0,20,0,0,通过

@@ -1,0 +1,32 @@
+﻿检测表,检测项,结果,状态
+主检测表,User Agent (Old),"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36",通过
+主检测表,WebDriver (New),present (failed),失败
+主检测表,WebDriver Advanced,passed,通过
+主检测表,Chrome (New),present (passed),通过
+主检测表,Permissions (New),prompt,通过
+主检测表,Plugins Length (Old),5,通过
+主检测表,Plugins is of type PluginArray,passed,通过
+主检测表,Languages (Old),zh-CN,通过
+主检测表,WebGL Vendor,Google Inc. (NVIDIA),通过
+主检测表,WebGL Renderer,"ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11)",通过
+主检测表,Broken Image Dimensions,16x16,通过
+指纹扫描,PHANTOM_UA,"{ ""userAgent"": ""Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari",通过
+指纹扫描,PHANTOM_PROPERTIES,"{ ""attributesFound"": [ false, false, false ] }",通过
+指纹扫描,PHANTOM_ETSL,"{ ""etsl"": 33 }",通过
+指纹扫描,PHANTOM_LANGUAGE,"{ ""languages"": [ ""zh-CN"" ] }",通过
+指纹扫描,PHANTOM_WEBSOCKET,{},通过
+指纹扫描,MQ_SCREEN,{},通过
+指纹扫描,PHANTOM_OVERFLOW,"{ ""depth"": 12924, ""errorMessage"": ""Maximum call stack size exceeded"", ""errorName"": ""RangeError"", ""errorStacklength"": 846",通过
+指纹扫描,PHANTOM_WINDOW_HEIGHT,"{ ""wInnerHeight"": 1080, ""wOuterHeight"": 1084, ""wOuterWidth"": 1724, ""wInnerWidth"": 1920, ""wScreenX"": 10, ""wPageXOffset"": ",通过
+指纹扫描,HEADCHR_UA,"{ ""userAgent"": ""Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari",通过
+指纹扫描,HEADCHR_CHROME_OBJ,{},通过
+指纹扫描,HEADCHR_PERMISSIONS,{},通过
+指纹扫描,HEADCHR_PLUGINS,"{ ""plugins"": [ ""PDF Viewer::Portable Document Format::internal-pdf-viewer::__application/pdf~pdf~Portable Document Forma",通过
+指纹扫描,HEADCHR_IFRAME,{},通过
+指纹扫描,CHR_DEBUG_TOOLS,{},通过
+指纹扫描,SELENIUM_DRIVER,"{ ""attributesFound"": [ false, false, false, false, false, false, false, false, false, false, false, false, false, false,",通过
+指纹扫描,CHR_BATTERY,{},通过
+指纹扫描,CHR_MEMORY,{},通过
+指纹扫描,TRANSPARENT_PIXEL,"{ ""0"": 0, ""1"": 0, ""2"": 0, ""3"": 0 }",通过
+指纹扫描,SEQUENTUM,{},通过
+指纹扫描,VIDEO_CODECS,"{ ""h264"": ""probably"" }",通过

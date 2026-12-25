@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>表单交互练习 - form_demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #eef4ff 0%, #f7fbff 100%);
+      font-family: "Microsoft YaHei", "Segoe UI", sans-serif; color: #1f2937;
+    }
+    .card {
+      width: 460px; background: #fff; border-radius: 14px; padding: 34px 38px 30px;
+      box-shadow: 0 14px 38px rgba(37, 99, 235, 0.12); border: 1px solid #e5edff;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; text-align: center; color: #1d4ed8; }
+    .sub { margin: 0 0 24px; text-align: center; color: #6b7280; font-size: 13px; }
+    label.field { display: block; margin: 14px 0 6px; font-size: 14px; font-weight: 600; }
+    input[type="text"], select {
+      width: 100%; height: 40px; padding: 0 12px; border: 1px solid #cbd5e1;
+      border-radius: 8px; font-size: 14px; outline: none; background: #fff;
+    }
+    input[type="text"]:focus, select:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,.14); }
+    .agree { display: flex; align-items: center; gap: 8px; margin: 18px 0 6px; font-size: 14px; }
+    .agree input { width: 16px; height: 16px; accent-color: #2563eb; }
+    button#submit {
+      width: 100%; height: 42px; margin-top: 18px; border: none; border-radius: 8px;
+      background: #2563eb; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    button#submit:hover { background: #1d4ed8; box-shadow: 0 8px 18px rgba(37,99,235,.32); transform: translateY(-1px); }
+    #result {
+      min-height: 28px; margin: 18px 0 0; padding: 10px 12px; border-radius: 8px;
+      font-size: 14px; line-height: 1.5; background: #f8fafc; color: #64748b;
+    }
+    #result.ok { background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    #result.err { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>用户信息登记</h1>
+    <p class="sub">Playwright 页面交互练习页：输入 / 下拉 / 勾选 / 悬停 / 提交</p>
+    <form id="user-form" onsubmit="return false;">
+      <label class="field" for="username">用户名</label>
+      <input type="text" id="username" name="username" placeholder="请输入用户名" autocomplete="off">
+
+      <label class="field" for="city">所在城市</label>
+      <select id="city" name="city">
+        <option value="beijing">北京</option>
+        <option value="shanghai">上海</option>
+        <option value="guangzhou">广州</option>
+      </select>
+
+      <label class="agree"><input type="checkbox" id="agreement"> 我已阅读并同意协议</label>
+      <button type="submit" id="submit">提交</button>
+    </form>
+    <p id="result">等待提交……</p>
+  </div>
+
+  <script>
+    (function () {
+      var form = document.getElementById("user-form");
+      form.addEventListener("submit", function () {
+        var username = document.getElementById("username").value.trim();
+        var city = document.getElementById("city");
+        var cityLabel = city.options[city.selectedIndex].text;
+        var agreed = document.getElementById("agreement").checked;
+        var result = document.getElementById("result");
+        if (!username) {
+          result.className = "err";
+          result.textContent = "提交失败：请填写用户名";
+          return;
+        }
+        if (!agreed) {
+          result.className = "err";
+          result.textContent = "提交失败：请勾选同意协议";
+          return;
+        }
+        result.className = "ok";
+        result.textContent = "提交成功：用户名=" + username + "，城市=" + cityLabel +
+          "（value=" + city.value + "），已同意协议=" + agreed;
+      });
+    })();
+  </script>
+</body>
+</html>

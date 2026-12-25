@@ -1,0 +1,134 @@
+实验11  Playwright 综合实践三：反爬隐身与指纹伪装 —— 一键运行
+运行时间：2026-12-25 10:29:23
+
+######################################################################
+# [1/4] 任务1  反爬检测原理分析与未隐身基线
+######################################################################
+==================================================================
+任务1  反爬检测原理分析（未隐身基线访问 bot.sannysoft.com）
+==================================================================
+页面标题：Antibot
+navigator.webdriver：True
+User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+语言：zh-CN / ['zh-CN']；平台：Win32
+视口：1920x1080；屏幕：1920x1080；插件数：5
+【主检测表】共 11 项
+  User Agent (Old)             -> Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36 [通过]
+  WebDriver (New)              -> present (failed)                                 [失败]
+  WebDriver Advanced           -> passed                                           [通过]
+  Chrome (New)                 -> present (passed)                                 [通过]
+  Permissions (New)            -> prompt                                           [通过]
+  Plugins Length (Old)         -> 5                                                [通过]
+  Plugins is of type PluginArray -> passed                                           [通过]
+  Languages (Old)              -> zh-CN                                            [通过]
+  WebGL Vendor                 -> Google Inc. (NVIDIA)                             [通过]
+  WebGL Renderer               -> ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11) [通过]
+  Broken Image Dimensions      -> 16x16                                            [通过]
+【指纹扫描】共 20 项：通过 20，失败 0，警告 0
+统计  主检测表：通过 10 / 失败 1 / 警告 0
+统计  指纹扫描：通过 20 / 失败 0 / 警告 0
+基线结论：navigator.webdriver = True，主检测表失败 1 项，指纹扫描失败 0 项
+
+######################################################################
+# [2/4] 任务2  playwright-stealth 配置与隐身对比
+######################################################################
+==================================================================
+任务2  playwright-stealth 配置与隐身前后对比
+==================================================================
+阶段1：未隐身基线（headless=False）
+
+--- 未隐身基线 ---
+navigator.webdriver：True；hasOwnProperty('webdriver')：False
+languages：['zh-CN']；User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+主检测表：通过 10 / 失败 1 / 警告 0
+  失败项：WebDriver (New) -> present (failed)
+指纹扫描：通过 20 / 失败 0 / 警告 0
+
+阶段2：Stealth(navigator_languages_override=('zh-CN','zh')) 隐身
+
+--- Stealth 隐身 ---
+navigator.webdriver：False；hasOwnProperty('webdriver')：False
+languages：['zh-CN', 'zh']；User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+主检测表：通过 11 / 失败 0 / 警告 0
+指纹扫描：通过 20 / 失败 0 / 警告 0
+
+隐身前后对比汇总：
+  webdriver：True -> False
+  主检测失败：1 -> 0；指纹扫描失败：0 -> 0
+  基线判定：未通过；Stealth 判定：通过
+
+######################################################################
+# [3/4] 任务3  浏览器指纹与请求头伪装
+######################################################################
+==================================================================
+任务3  浏览器指纹与请求头伪装（UA / 视口 / 屏幕 / 语言 / 请求头 / 原型覆盖）
+==================================================================
+navigator.webdriver：False
+hasOwnProperty('webdriver')：False（False 表示只在原型层覆盖）
+navigator.userAgent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+navigator.language / languages：zh-CN / ['zh-CN']
+navigator.platform：Win32；plugins：5
+视口 innerWidth×innerHeight：1920x1080；screen：1920x1080
+请求头 Accept-Language：zh-CN
+请求头 Referer：https://www.baidu.com/
+主检测表：通过 11 / 失败 0
+指纹扫描：通过 20 / 失败 0 / 警告 0
+
+一致性检查：
+  [通过] navigator.webdriver：期望 False，实际 False
+  [通过] 实例自有属性 hasOwnProperty('webdriver')：期望 False，实际 False
+  [通过] User-Agent：期望 Chrome/161.0.0.0，实际 Chrome/161.0.0.0（与配置一致）
+  [通过] navigator.language：期望 zh-CN，实际 zh-CN
+  [通过] navigator.languages 含 zh-CN：期望 含 zh-CN，实际 zh-CN
+  [通过] screen 分辨率：期望 1920x1080，实际 1920x1080
+  [通过] viewport 视口：期望 1920x1080，实际 1920x1080
+  [通过] 请求头 Accept-Language：期望 含 zh-CN，实际 zh-CN
+  [通过] 请求头 Referer：期望 https://www.baidu.com/，实际 https://www.baidu.com/
+  [通过] 主检测表 WebDriver 项：期望 missing (passed)，实际 missing (passed)
+
+######################################################################
+# [4/4] 任务4  随机延时、人类行为与综合隐身实践
+######################################################################
+==================================================================
+任务4  随机延时与人类行为模拟 + 综合隐身实践
+==================================================================
+【4.1 综合隐身配置访问 bot.sannysoft.com】
+  [延时] 检测页加载后 1.90s
+  [鼠标] 移动到 (345, 228)，分 16 步
+  [滚动] 向下滚动 215px
+  [滚动] 向下滚动 263px
+navigator.webdriver：False；hasOwnProperty('webdriver')：False
+languages：['zh-CN', 'zh']；视口：1920x1080；屏幕：1920x1080
+User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+主检测表：通过 11 / 失败 0 / 警告 0
+指纹扫描：通过 20 / 失败 0 / 警告 0
+
+【4.2 综合配置下访问 quotes.toscrape.com 并提取数据】
+  [延时] 名言页加载后 1.63s
+  [鼠标] 移动到 (362, 136)，分 27 步
+  [滚动] 向下滚动 270px
+  [滚动] 向下滚动 532px
+提取名言 10 条：
+  1. Albert Einstein —— “The world as we have created it is a proc…
+  2. J.K. Rowling —— “It is our choices, Harry, that show what …
+  3. Albert Einstein —— “There are only two ways to live your life…
+
+【4.3 人类行为模拟：human_type 逐字符输入】
+  [延时] 百度首页加载后 1.36s
+  [鼠标] 移动到 (629, 100)，分 15 步
+  [输入] 逐字符输入「大数据采集」，字符间隔约 148ms
+输入框当前值：大数据采集
+
+综合隐身判定：通过；主检测表失败 0 项，指纹扫描失败 0 项
+共提取名言数据 10 条，human_type 输入结果：大数据采集；综合流程耗时 17.7s
+
+
+==================================================================
+运行汇总
+==================================================================
+任务1  反爬检测原理分析与未隐身基线：基线：navigator.webdriver=True，主检测表 10/11 通过（失败 1 项），指纹扫描失败 0 项
+任务2  playwright-stealth 配置与隐身对比：隐身前后对比：webdriver True→False，主检测失败 1→0 项，Stealth 判定通过
+任务3  浏览器指纹与请求头伪装：指纹伪装 10/10 项一致；webdriver=False，hasOwnProperty=False，主检测表失败 0 项
+任务4  随机延时、人类行为与综合隐身实践：综合隐身通过（webdriver=False，主检测失败 0 项）；提取名言 10 条，human_type 输入「大数据采集」
+==================================================================
+全部 4 个任务执行完成，退出状态：成功

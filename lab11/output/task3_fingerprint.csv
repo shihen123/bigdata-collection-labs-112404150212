@@ -1,0 +1,11 @@
+﻿检查项,期望值,实际值,是否通过
+navigator.webdriver,False,False,通过
+实例自有属性 hasOwnProperty('webdriver'),False,False,通过
+User-Agent,Chrome/161.0.0.0,Chrome/161.0.0.0（与配置一致）,通过
+navigator.language,zh-CN,zh-CN,通过
+navigator.languages 含 zh-CN,含 zh-CN,zh-CN,通过
+screen 分辨率,1920x1080,1920x1080,通过
+viewport 视口,1920x1080,1920x1080,通过
+请求头 Accept-Language,含 zh-CN,zh-CN,通过
+请求头 Referer,https://www.baidu.com/,https://www.baidu.com/,通过
+主检测表 WebDriver 项,missing (passed),missing (passed),通过

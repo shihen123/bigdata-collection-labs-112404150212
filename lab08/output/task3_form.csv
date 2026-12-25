@@ -1,0 +1,6 @@
+﻿步骤,操作,读取结果
+输入,locator('#username').fill('zhangsan'),zhangsan
+下拉选择,locator('#city').select_option(label='上海'),value=shanghai，label=上海
+勾选,locator('#agreement').check(),True
+悬停,locator('#submit').hover(),已悬停在提交按钮
+提交,locator('#submit').click(),提交成功：用户名=zhangsan，城市=上海（value=shanghai），已同意协议=true

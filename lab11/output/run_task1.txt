@@ -1,0 +1,24 @@
+==================================================================
+任务1  反爬检测原理分析（未隐身基线访问 bot.sannysoft.com）
+==================================================================
+页面标题：Antibot
+navigator.webdriver：True
+User-Agent：Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36
+语言：zh-CN / ['zh-CN']；平台：Win32
+视口：1920x1080；屏幕：1920x1080；插件数：5
+【主检测表】共 11 项
+  User Agent (Old)             -> Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/161.0.0.0 Safari/537.36 [通过]
+  WebDriver (New)              -> present (failed)                                 [失败]
+  WebDriver Advanced           -> passed                                           [通过]
+  Chrome (New)                 -> present (passed)                                 [通过]
+  Permissions (New)            -> prompt                                           [通过]
+  Plugins Length (Old)         -> 5                                                [通过]
+  Plugins is of type PluginArray -> passed                                           [通过]
+  Languages (Old)              -> zh-CN                                            [通过]
+  WebGL Vendor                 -> Google Inc. (NVIDIA)                             [通过]
+  WebGL Renderer               -> ANGLE (NVIDIA, NVIDIA GeForce RTX 5060 Laptop GPU (0x00002D59) Direct3D11 vs_5_0 ps_5_0, D3D11) [通过]
+  Broken Image Dimensions      -> 16x16                                            [通过]
+【指纹扫描】共 20 项：通过 20，失败 0，警告 0
+统计  主检测表：通过 10 / 失败 1 / 警告 0
+统计  指纹扫描：通过 20 / 失败 0 / 警告 0
+基线结论：navigator.webdriver = True，主检测表失败 1 项，指纹扫描失败 0 项
